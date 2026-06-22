@@ -1,0 +1,32 @@
+name: Verilog Simulation
+
+on:
+  push:
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Install Icarus Verilog
+      run: sudo apt-get install iverilog
+
+    - name: Compile
+      run: |
+        iverilog -o sim \
+        rtl/clk_en.v \
+        rtl/time_core.v \
+        rtl/alarm_fsm.v \
+        rtl/buzzer.v \
+        rtl/top.v \
+        tb/clock_tb.v
+
+    - name: Run Simulation
+      run: |
+        vvp sim

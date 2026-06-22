@@ -1,0 +1,27 @@
+# Simulation
+*.vcd
+*.wlf
+
+# Vivado
+*.jou
+*.log
+*.cache
+*.str
+
+# Quartus
+db/
+incremental_db/
+
+# Output files
+*.bit
+*.bin
+*.json
+
+# VSCode
+.vscode/
+
+# Python
+__pycache__/
+
+# Temporary
+*.tmp
